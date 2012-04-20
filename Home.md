@@ -9,7 +9,7 @@ The framework is developed for rapid development of Enterprise application on th
 * Easy to use **View Framework**
 * **SSL** Support available
 * **Web Server** (Multi process, Multi Threaded – EPOLL based)
-* Inbuilt **Authentication** handlers and **OAUTH **support
+* Inbuilt **Authentication** handlers and **OAUTH** support
 * Configuration driven URL mapping
 * **Dependency Injection** (constructor and setter injection)
 * **ORM** library (currently implemented for MySQL, Integrated with STL, Table mappings through configuration files –> One – Many, Many – Many ,One – One. The ORM Can be easily extended to other Databases).
