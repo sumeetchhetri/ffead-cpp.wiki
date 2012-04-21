@@ -1,0 +1,14 @@
+# An Example .tpe file
+
+# example.tpe
+
+    <html>
+       <head>
+          <script src="someScript.js"></script>
+       </head>
+       <body>
+          <h1>Hi ${user}!!</h1>
+          Enter Your age: <input type="text"/>
+          <input type="submit"/>
+       </body>
+    </html>

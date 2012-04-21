@@ -1,0 +1,66 @@
+# The properties for the Application Server.
+
+# server.properties
+
+    # The default Application name
+    DEF_PATH=default
+    
+    #The Server listening port number
+    PORT_NO=8080
+    
+    #The Component Invoker listeneing port number
+    CMP_PORT=
+    
+    #The Messaging Daemon listening port number
+    MESS_PORT=
+    
+    #The Method Invoker listening port number
+    MI_PORT=
+    
+    #Enable SSL?
+    SSL_ENAB=false
+    
+    #The mime types supported
+    SUPP_MIMES=*
+    
+    #Is Streaming supported?
+    STREAM_ENAB=false
+    
+    #Is Authorization required
+    AUTH_ENAB=false
+    
+    #Number of Server processes
+    NUM_PROC=4
+    
+    #Is AJAX available?
+    AJAX_ENAB=true
+    
+    #Are Controllers enabled?
+    CONT_ENAB=true
+    
+    #Support Dynamic C++ Pages
+    DCP_ENAB=true
+    
+    #Is Template Engine enabled?
+    TPE_ENAB=true
+    
+    #Are Dynamic Views enabled?
+    DVIW_ENAB=true
+    
+    #The type of Threading strategy
+    THRD_PREQ=true
+    
+    #The Thread Pool size for Pooled implementations
+    THRD_PSIZ=30
+    
+    #The DB connection Pool Size
+    DB_CONN_POOL_SIZE=
+    
+    #Where to store the session state Browser cookies/Server side file
+    SESS_STATE=server
+    
+    #Compilers are generally disabled on production deployments
+    #Start server with COMPILE_ENABLED=true on Development servers
+    #and move the code to Production changing the flag COMPILE_ENABLED=false
+    #The code would not be generated at run-time on server restart now
+    COMPILE_ENABLED=true
