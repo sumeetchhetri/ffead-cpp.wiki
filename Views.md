@@ -14,6 +14,8 @@ is automagically converted to the bean class and fed to the controller onSubmit 
 The only point to be noted is that the URL in the action attribute in the form should end with **.form** extension which should also be the case in the xml config file. Also note the mapping of the form input parameter names to the **TestForm** class properties. All javascript functions can be written in the functions tag inside the page element.
 
 HTML Page (test.html)
+
+
     <html>
     	<head>
     	</head>
@@ -31,6 +33,7 @@ HTML Page (test.html)
     </html>
 
 Example fview.xml
+
     <fview>
     	<page htm="test.html" class="TestPage">
     		<event eid="text" type="onclick" func="textonclick" args="1,document.getElementById('link').innerText,'Hello'" cb="alert(response.responseText)"/>
@@ -54,6 +57,7 @@ Example fview.xml
 TestPage
 
 HEADER FILE
+
     #ifndef TESTPAGE_H_
     #define TESTPAGE_H_
     #include "string"
@@ -69,6 +73,7 @@ HEADER FILE
     #endif /* TESTPAGE_H_ */
 
 CPP FILE
+
     #include "TestPage.h"
     TestPage::TestPage() {
     	// TODO Auto-generated constructor stub
@@ -93,6 +98,7 @@ CPP FILE
 TestForm
 
 HEADER FILE
+
     #ifndef TESTFORM_H_
     #define TESTFORM_H_
     #include "string"
@@ -116,6 +122,7 @@ HEADER FILE
     #endif /* TESTFORM_H_ */
 
 CPP FILE
+
     #include "TestForm.h"
     TestForm::TestForm() {
     	// TODO Auto-generated constructor stub
@@ -160,6 +167,7 @@ CPP FILE
 TestFormController
 
 HEADER FILE
+
     #ifndef TESTFORMCONTROLLER_H_
     #define TESTFORMCONTROLLER_H_
     #include "HttpResponse.h"
@@ -176,6 +184,7 @@ HEADER FILE
     #endif /* TESTFORMCONTROLLER_H_ */
 
 CPP FILE
+
     #include "TestFormController.h"
     
     TestFormController::TestFormController() {
