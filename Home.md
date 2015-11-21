@@ -1,38 +1,40 @@
-Welcome to the ffead-cpp wiki
-   
-## Introduction
+# The ffead-cpp Framework
 
-The framework is developed for rapid development of Enterprise application on the C++ platform. It is a c++ web framework, c++ application framework, c++ rest framework and c++ soap framework all bundled into one. It consists of the following and is currently implemented for **LINUX/WINDOWS(Cygwin)**. It is the first and only C++ Application framework to provide **non-intrusive Dependency Injection and Business Driven Component Logic and POCO based Development**. Most of the features are controlled by configuration files.
+ffead-cpp is a web-framework, application framework, utilities all bundled into one. 
+It also provides and embedded HTTP/HTT2/Web-Socket compliant high performance server core. 
+It is a collection of modules all geared towards performing individual roles which together 
+form the cohesive back-bone of ffead-cpp.
 
-## Features
+It provides a very simple to use and maintain web-framework library with advanced features like Reflection, Dependency Injection (IOC), Inbuilt REST/SOAP support, Security/Authentication features. Moreover implementation for interfacing to caching tools like Memcached/Redis are provided in-built. 
+Database integration/ORM framework (SDORM) solves all major issues with respect to interfacing with SQL/No-SQL database alike.
 
-* Easy to use **View Framework**
-* **SSL** Support available
-* **Web Server** (Multi process, Multi Threaded – EPOLL based)
-* Inbuilt **Authentication** handlers and **OAUTH** support
-* Configuration driven URL mapping
-* **Dependency Injection** (constructor and setter injection)
-* **ORM** library (currently implemented for MySQL, Integrated with STL, Table mappings through configuration files –> One – Many, Many – Many ,One – One. The ORM Can be easily extended to other Databases).
-* **SOAP** Integration (Web Service implementation through configuration file –> Methods in a C++ header file exposed as Web-Services)
-* **REST** Controller framework (pretty URL's)
-* **AJAX** Integration (Using property based configuration - On the lines of DWR for Java –> Just define C++ header files and Methods will be exposed as AJAX calls)
-* **EJB styled Beans** (Remote and Local Interfaces exposed -> C++ files have the services, and the methods to be exposed are defined in a configuration file)
-* **Universal Object** type for C++ (intelligent pointer - no need of extending any class – identifies the object type)
-* XML based **Serialization** (Limited -> only for single level /no nesting of objects - header files required)
-* **Reflection** (Limited –> header files required)
-* **Dynamic C++ Pages** (Mix HTML and C++ code to produce run time views without web server restart)
-* **Template Engine** and **Dynamic **Views generated from C++ objects.
-* **Controller** Pattern (Implement controllers mapped with URL patterns to define custom behaviors)
-* **Request/Response Filters** (Implement a chain of custom Filters for Pre/Post processing of request/response)
-* **Thread Pool** Implementation
-* **C++ Interpreter** (Limited support)
-* **Rule based WEB** Behavior(idea can be expanded to other areas application wide)
-* XML Parser (DOM Styled)
-* Database Connection Pooling
-* **Internationalization** support
-* Utilities such as Timer, Logging, Property Files etc.
-* File Upload
-* FTP Server
-* **Security** features for Method access (Web Services, AJAX calls, C++ Bean service calls, Server URL’s)
-* **Module** for Integration of the framework with Apache Web Server
-* **Method Invoker** Server for cross platform Method Invocation (A daemon per language/platform approach – XML based Serialization/De- Serialization)
+Multi-level serialization or template level serialization is a high point of ffead-cpp core serialization run-time. Any C++ POCO class can be marked as serializable and the run-time will take care of marshalling/un-marshalling the object to its intended serializable form and back(JSON/XML/BINARY).
+
+ffead-cpp can be easily driven by XML configuration, Services/Controllers/Filters/Interfaces/API (s) are all simple POCO classes without any need for them to extend any classes. 
+The differentiating feature in ffead-cpp is the usage/implementation/support for markers (Annotations in java). Simple **#pragma** directives can now be used to drive the entire configuration in ffead-cpp, so you can just forget XML configuration.
+
+All in all ffead-cpp is the gap in the world of C++ web application or enterprise application development which I have tried to fill with my humble/honest effort.
+
+### History
+ffead-cpp was born due to the lack of options available in C++ for web-programming like they were already available
+for Java (Spring), Python(Django), PHP(CakePHP) and Ruby(ROR). The idea of creating a framework for developing web-applications in C++ came to my mind in the year 2008 and that is when I started working on the concept. I knew very very little C++ back then and I was just learning the basics of it then, but my goal of creating a framework made me read 
+and learn a lot about C++ gradually. It took me almost a year and a half to make my code public on google-code which was when around October 2010 I released the source code for ffead-cpp for the first time. 
+
+I came up with the first release of ffead-cpp in Nov 2010 and have never looked back since then. I have truly come a long way since when I started with this journey, have been embarrassed on multiple occasions due to the lack of knowledge of the C++ ecosystem through the years, also due to the quality of code when I first started as a novice. But what I did not stop was my tryst with this beautiful language and what it taught me over the years. 
+
+There were two important decisions I had to take with ffead-cpp in terms of its design, one was the switch to the powerful autotools build system and the second one was the modularization of the components within the framework run-time which now make ffead-cpp a really powerful application development framework.
+
+This is my small gift to all those people out there who love C++ and also those who love programming for the web.
+
+### Design Goals
+* Easy to Use
+* Pluggable Architecture
+* Simplicity
+* Self-sufficiency
+* Extensible
+
+### Components
+* Modules
+* Handlers
+* Server
+* Plugins
