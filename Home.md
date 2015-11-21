@@ -26,12 +26,6 @@ There were two important decisions I had to take with ffead-cpp in terms of its 
 
 This is my small gift to all those people out there who love C++ and also those who love programming for the web.
 
-### Design Goals
-* Easy to Use
-* Pluggable Architecture
-* Simplicity
-* Self-sufficiency
-* Extensible
 
 ### Components
 * Modules
