@@ -1,5 +1,4 @@
 # Prerequisits #
-----------
 
 Before trying to compile ffead-cpp make sure you have installed the
 following software packages,

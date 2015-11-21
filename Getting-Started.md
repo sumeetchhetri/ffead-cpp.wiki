@@ -1,5 +1,5 @@
 # Installing ffead-cpp #
-----------
+
 Before installing please ensure that all necessary dependencies and prerequisites are met which are,
 
 - c++ compiler

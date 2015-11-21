@@ -1,9 +1,0 @@
-# Configuration for Ajax support
-
-# afc.properties
-
-    #The Objects exposed
-    PROP=YObject,TestMany
-    
-    #The Interfaces or Methods exposed
-    INTF=Expose
