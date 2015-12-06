@@ -25,10 +25,3 @@ I came up with the first release of ffead-cpp in Nov 2010 and have never looked 
 There were two important decisions I had to take with ffead-cpp in terms of its design, one was the switch to the powerful autotools build system and the second one was the modularization of the components within the framework run-time which now make ffead-cpp a really powerful application development framework.
 
 This is my small gift to all those people out there who love C++ and also those who love programming for the web.
-
-
-### Components
-* Modules
-* Handlers
-* Server
-* Plugins
