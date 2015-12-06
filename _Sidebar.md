@@ -1,15 +1,15 @@
-[Home](../Home)
+[Home](Home)
 
-[Prerequisites](../Prerequisites)
+[Prerequisites](Prerequisites)
 
-[Installation](../Installation)
+[Installation](Installation)
 
-[Hello-World](../Hello-World)
+[Hello-World](Hello-World)
 
-[Design-Goals](../Design-Goals)
+[Design-Goals](Design-Goals)
 
-[Building-Blocks](../Building-Blocks)
+[Building-Blocks](Building-Blocks)
 
-[Modules](../Modules)
+[Modules](Modules)
 
-[Handlers](../Handlers)
+[Handlers](Handlers)
