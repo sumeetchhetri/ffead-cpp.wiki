@@ -7,248 +7,286 @@ Filters provide filtering tasks either on the request or the response or both. F
 
 	Responsible for filtering the incoming request entity. It can be implemented with the following method signature,
 
-	`void doInputFilter(HttpRequest *req)`
-
-	<u>XML Based</u>
-
-	(Header)
-
-		#ifndef DEFAULTIOFILTER_H_
-		#define DEFAULTIOFILTER_H_
-		
-		#include "Filter.h"
-		#include <iostream>
-		
-		class DefaultIOFilter: public Filter {
-		public:
-			void doInputFilter(HttpRequest *req);
-		};
-		
-		#endif
-
-	(Source)
-		
-		#include "DefaultIOFilter.h"
-
-		void DefaultIOFilter::doInputFilter(HttpRequest *req)
-		{
-			//Process the input request here...
-			cout << "Processed input request" << endl;
-		}
-		
-	(Configuration)
-
-		<app>
-			<filters>
-				<!-- All requests will be processed by 'DefaultIOFilter' filter -->
-				<filter class="DefaultIOFilter" type="in" />
-			</filters>
-		</app>
+	```c++
+	void doInputFilter(HttpRequest *req)
+	```
 
 	<u>Marker Based</u>
 	
 	(Header)
 	
-		#ifndef DEFAULTIOFILTER_H_
-		#define DEFAULTIOFILTER_H_
-		
-		#include "Filter.h"
-		#include <iostream>
-		
-		#pragma @Filter type="in" path="*"
-		class DefaultIOFilter {
-		public:
-			void doInputFilter(HttpRequest *req);
-		};
-		
-		#endif
+	```c++
+	#ifndef DEFAULTIOFILTER_H_
+	#define DEFAULTIOFILTER_H_
+	
+	#include "Filter.h"
+	#include <iostream>
+	
+	#pragma @Filter type="in" path="*"
+	class DefaultIOFilter {
+	public:
+		void doInputFilter(HttpRequest *req);
+	};
+	
+	#endif
+	```
 
 	(Source)
+	
+	```c++
+	#include "DefaultIOFilter.h"
+
+	void DefaultIOFilter::doInputFilter(HttpRequest *req)
+	{
+		//Process the input request here...
+		cout << "Processed input request" << endl;
+	}
+	```
+	
+	<u>XML Based</u>
+
+	(Header)
+	
+	```c++
+	#ifndef DEFAULTIOFILTER_H_
+	#define DEFAULTIOFILTER_H_
+	
+	#include "Filter.h"
+	#include <iostream>
+	
+	class DefaultIOFilter: public Filter {
+	public:
+		void doInputFilter(HttpRequest *req);
+	};
+	
+	#endif
+	```
+
+	(Source)
+	
+	```c++
+	#include "DefaultIOFilter.h"
+
+	void DefaultIOFilter::doInputFilter(HttpRequest *req)
+	{
+		//Process the input request here...
+		cout << "Processed input request" << endl;
+	}
+	```
 		
-		#include "DefaultIOFilter.h"
+	(Configuration)
+	
+	```xml
+	<app>
+		<filters>
+			<!-- All requests will be processed by 'DefaultIOFilter' filter -->
+			<filter class="DefaultIOFilter" type="in" />
+		</filters>
+	</app>
+	```
 
-		void DefaultIOFilter::doInputFilter(HttpRequest *req)
-		{
-			//Process the input request here...
-			cout << "Processed input request" << endl;
-		}
-
+	
 2. Out Filter
 
 	Responsible for filtering the outgoing response entity. It can be implemented with the following method signature,
 
-	`void doOutputFilter(HttpResponse *req)`
-
-	<u>XML Based</u>
-
-	(Header)
-
-		#ifndef DEFAULTIOFILTER_H_
-		#define DEFAULTIOFILTER_H_
-		
-		#include "Filter.h"
-		#include <iostream>
-		
-		class DefaultIOFilter: public Filter {
-		public:
-			void doOutputFilter(HttpResponse *req);
-		};
-		
-		#endif
-
-	(Source)
-		
-		#include "DefaultIOFilter.h"
-
-		void DefaultIOFilter::doOutputFilter(HttpResponse *req)
-		{
-			//Process the output response here...
-			cout << "Processed output response" << endl;
-		}
-		
-	(Configuration)
-
-		<app>
-			<filters>
-				<!-- All responses will be processed by 'DefaultIOFilter' filter -->
-				<filter class="DefaultIOFilter" type="out" />
-			</filters>
-		</app>
+	```c++
+	void doOutputFilter(HttpResponse *req)
+	```
 
 	<u>Marker Based</u>
 	
 	(Header)
 	
-		#ifndef DEFAULTIOFILTER_H_
-		#define DEFAULTIOFILTER_H_
-		
-		#include "Filter.h"
-		#include <iostream>
-		
-		#pragma @Filter type="out" path="*"
-		class DefaultIOFilter {
-		public:
-			void doOutputFilter(HttpResponse *req);
-		};
-		
-		#endif
+	```c++
+	#ifndef DEFAULTIOFILTER_H_
+	#define DEFAULTIOFILTER_H_
+	
+	#include "Filter.h"
+	#include <iostream>
+	
+	#pragma @Filter type="out" path="*"
+	class DefaultIOFilter {
+	public:
+		void doOutputFilter(HttpResponse *req);
+	};
+	
+	#endif
+	```
 
 	(Source)
+	
+	```c++
+	#include "DefaultIOFilter.h"
+
+	void DefaultIOFilter::doOutputFilter(HttpResponse *req)
+	{
+		//Process the output response here...
+		cout << "Processed output response" << endl;
+	}
+	```
+	
+	<u>XML Based</u>
+
+	(Header)
+	
+	```c++
+	#ifndef DEFAULTIOFILTER_H_
+	#define DEFAULTIOFILTER_H_
+	
+	#include "Filter.h"
+	#include <iostream>
+	
+	class DefaultIOFilter: public Filter {
+	public:
+		void doOutputFilter(HttpResponse *req);
+	};
+	
+	#endif
+	```
+
+	(Source)
+	
+	```c++
+	#include "DefaultIOFilter.h"
+
+	void DefaultIOFilter::doOutputFilter(HttpResponse *req)
+	{
+		//Process the output response here...
+		cout << "Processed output response" << endl;
+	}
+	```
 		
-		#include "DefaultIOFilter.h"
+	(Configuration)
+	
+	```xml
+	<app>
+		<filters>
+			<!-- All responses will be processed by 'DefaultIOFilter' filter -->
+			<filter class="DefaultIOFilter" type="out" />
+		</filters>
+	</app>
+	```
 
-		void DefaultIOFilter::doOutputFilter(HttpResponse *req)
-		{
-			//Process the output response here...
-			cout << "Processed output response" << endl;
-		}
-
+	
 3. Handle Filter
 
 	Responsible for filtering both the incoming request as well as the response entity. It can be implemented with the following method signature,
 
-	`bool doHandle(HttpRequest *req, HttpResponse* res)`
+	```c++
+	bool doHandle(HttpRequest *req, HttpResponse* res)
+	```
 
 	The following examples combine all the filter type examples below.
-
-	<u>XML Based</u>
-
-	(Header)
-
-		#ifndef DEFAULTIOFILTER_H_
-		#define DEFAULTIOFILTER_H_
-		
-		#include "Filter.h"
-		#include <iostream>
-		
-		class DefaultIOFilter: public Filter {
-		public:
-			void doInputFilter(HttpRequest *req);
-			void doOutputFilter(HttpResponse *res);
-			bool doHandle(HttpRequest *req, HttpResponse* res);
-		};
-		
-		#endif
-
-	(Source)
-		
-		#include "DefaultIOFilter.h"
-
-		void DefaultIOFilter::doInputFilter(HttpRequest *req)
-		{
-			//Process the input request here...
-			cout << "Processed input request" << endl;
-		}
-		
-		void DefaultIOFilter::doOutputFilter(HttpResponse *res)
-		{
-			//Process the output response here...
-			cout << "Processed output response" << endl;
-		}
-		
-		bool DefaultIOFilter::doHandle(HttpRequest *req, HttpResponse* res)
-		{
-			bool continue_proc_request = false;
-			res->setContent("Filter handled your request as you visited a *.filter location");
-			res->setHTTPResponseStatus(HTTPResponseStatus::Ok);
-			return continue_proc_request;
-		}
-		
-	(Configuration)
-
-		<app>
-			<filters>
-				<!-- All requests with the URL pattern matching *.filter will be processed by 'DefaultIOFilter' filter -->
-				<filter class="DefaultIOFilter" type="handle" path="*.filter" />
-				<!-- All requests will be processed by 'DefaultIOFilter' filter -->
-				<filter class="DefaultIOFilter" type="in" />
-				<!-- All responses will be processed by 'DefaultIOFilter' filter -->					
-				<filter class="DefaultIOFilter" type="out" />
-			</filters>
-		</app>
 
 	<u>Marker Based</u>
 	
 	(Header)
 	
-		#ifndef DEFAULTIOFILTER_H_
-		#define DEFAULTIOFILTER_H_
-		
-		#include "Filter.h"
-		#include <iostream>
-		
-		#pragma @Filter type="in" path="*"
-		#pragma @Filter type="out" path="*"
-		#pragma @Filter type="handle" path="*.filter"
-		class DefaultIOFilter {
-		public:
-			void doInputFilter(HttpRequest *req);
-			void doOutputFilter(HttpResponse *res);
-			bool doHandle(HttpRequest *req, HttpResponse* res);
-		};
-		
-		#endif
+	```c++
+	#ifndef DEFAULTIOFILTER_H_
+	#define DEFAULTIOFILTER_H_
+	
+	#include "Filter.h"
+	#include <iostream>
+	
+	#pragma @Filter type="in" path="*"
+	#pragma @Filter type="out" path="*"
+	#pragma @Filter type="handle" path="*.filter"
+	class DefaultIOFilter {
+	public:
+		void doInputFilter(HttpRequest *req);
+		void doOutputFilter(HttpResponse *res);
+		bool doHandle(HttpRequest *req, HttpResponse* res);
+	};
+	
+	#endif
+	```
 
 	(Source)
-		
-		#include "DefaultIOFilter.h"
+	
+	```c++
+	#include "DefaultIOFilter.h"
 
-		void DefaultIOFilter::doInputFilter(HttpRequest *req)
-		{
-			//Process the input request here...
-			cout << "Processed input request" << endl;
-		}
+	void DefaultIOFilter::doInputFilter(HttpRequest *req)
+	{
+		//Process the input request here...
+		cout << "Processed input request" << endl;
+	}
+	
+	void DefaultIOFilter::doOutputFilter(HttpResponse *res)
+	{
+		//Process the output response here...
+		cout << "Processed output response" << endl;
+	}
+	
+	bool DefaultIOFilter::doHandle(HttpRequest *req, HttpResponse* res)
+	{
+		bool continue_proc_request = false;
+		res->setContent("Filter handled your request as you visited a *.filter location");
+		res->setHTTPResponseStatus(HTTPResponseStatus::Ok);
+		return continue_proc_request;
+	}
+	```
 		
-		void DefaultIOFilter::doOutputFilter(HttpResponse *res)
-		{
-			//Process the output response here...
-			cout << "Processed output response" << endl;
-		}
+	<u>XML Based</u>
+
+	(Header)
+	
+	```c++
+	#ifndef DEFAULTIOFILTER_H_
+	#define DEFAULTIOFILTER_H_
+	
+	#include "Filter.h"
+	#include <iostream>
+	
+	class DefaultIOFilter: public Filter {
+	public:
+		void doInputFilter(HttpRequest *req);
+		void doOutputFilter(HttpResponse *res);
+		bool doHandle(HttpRequest *req, HttpResponse* res);
+	};
+	
+	#endif
+	```
+
+	(Source)
+	
+	```c++
+	#include "DefaultIOFilter.h"
+
+	void DefaultIOFilter::doInputFilter(HttpRequest *req)
+	{
+		//Process the input request here...
+		cout << "Processed input request" << endl;
+	}
+	
+	void DefaultIOFilter::doOutputFilter(HttpResponse *res)
+	{
+		//Process the output response here...
+		cout << "Processed output response" << endl;
+	}
+	
+	bool DefaultIOFilter::doHandle(HttpRequest *req, HttpResponse* res)
+	{
+		bool continue_proc_request = false;
+		res->setContent("Filter handled your request as you visited a *.filter location");
+		res->setHTTPResponseStatus(HTTPResponseStatus::Ok);
+		return continue_proc_request;
+	}
+	```
 		
-		bool DefaultIOFilter::doHandle(HttpRequest *req, HttpResponse* res)
-		{
-			bool continue_proc_request = false;
-			res->setContent("Filter handled your request as you visited a *.filter location");
-			res->setHTTPResponseStatus(HTTPResponseStatus::Ok);
-			return continue_proc_request;
-		}
+	(Configuration)
+	
+	```xml
+	<app>
+		<filters>
+			<!-- All requests with the URL pattern matching *.filter will be processed by 'DefaultIOFilter' filter -->
+			<filter class="DefaultIOFilter" type="handle" path="*.filter" />
+			<!-- All requests will be processed by 'DefaultIOFilter' filter -->
+			<filter class="DefaultIOFilter" type="in" />
+			<!-- All responses will be processed by 'DefaultIOFilter' filter -->					
+			<filter class="DefaultIOFilter" type="out" />
+		</filters>
+	</app>
+	```
