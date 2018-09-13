@@ -12,7 +12,37 @@ Controllers provide custom execution logic for configured HTTP requests either d
 
 	Every controller needs to be mapped to requests by providing wildcard based url patterns, this configuration can be either done by markers or xml configuration.
 
-	<u>XML Based</u>
+<u>Marker Based</u>
+	
+	(Header)
+	
+		#ifndef DEFAULTCONTROLLER_H_
+    	#define DEFAULTCONTROLLER_H_
+    	#include <iostream>
+		#include "Controller.h"
+		
+		#pragma @Controller path="*.action"
+		#pragma @Controller path="*.do"
+		class DefaultController {
+		public:
+			bool service(HttpRequest* req, HttpResponse* res);
+		};
+		
+		#endif
+
+	(Source)
+		
+		#include "DefaultController.h"
+
+		bool DefaultController::service(HttpRequest* req, HttpResponse* res)
+		{
+			res->setHTTPResponseStatus(HTTPResponseStatus:ok);
+			res->addHeaderValue(HttpResponse::ContentType, "text/plain");
+			res->setContent("Hello World");
+			return true;
+		}
+
+<u>XML Based</u>
 
 	(Header)
 
@@ -51,37 +81,7 @@ Controllers provide custom execution logic for configured HTTP requests either d
 			</controllers>
 		</app>
 
-	<u>Marker Based</u>
 	
-	(Header)
-	
-		#ifndef DEFAULTCONTROLLER_H_
-    	#define DEFAULTCONTROLLER_H_
-    	#include <iostream>
-		#include "Controller.h"
-		
-		#pragma @Controller path="*.action"
-		#pragma @Controller path="*.do"
-		class DefaultController {
-		public:
-			bool service(HttpRequest* req, HttpResponse* res);
-		};
-		
-		#endif
-
-	(Source)
-		
-		#include "DefaultController.h"
-
-		bool DefaultController::service(HttpRequest* req, HttpResponse* res)
-		{
-			res->setHTTPResponseStatus(HTTPResponseStatus:ok);
-			res->addHeaderValue(HttpResponse::ContentType, "text/plain");
-			res->setContent("Hello World");
-			return true;
-		}
-
-
 2. URL Mapping Controller
 	
 	Here a request URL is simply mapped to another URL so that the HTTP request target URL will change to the newly mapped URL and the request processing will continue thereafter as usual.
