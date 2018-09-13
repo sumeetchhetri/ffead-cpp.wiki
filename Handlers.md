@@ -2,7 +2,7 @@
 
 ### Controller ###
 
-Controller manages the flow of all REST full services and any other controller configured in the application. It is also responsible for managing the mappings of URL and URL extensions. A controller simply put map a URL to an actual C++ class method.
+Controller manages the flow of all REST full services and any other controller configured in the application. It is also responsible for managing the mappings of URL and URL extensions. A controller simply put maps a URL to an actual C++ class method.
 
 ### Security ###
 
@@ -22,7 +22,7 @@ Any request can be intercepted by the framework to provide checks on pre/post co
 
 ### Fview ###
 
-Fviews are intelligent views provided by the ffead-cpp framework. In an fview (ffead-view) an event and the back-end API logic behind those events very closely knit together. When you write a C++ class for your Fview you can directly use your C++ class method in your HTML Fview as a simple javascript method.
+Fviews are intelligent views provided by the ffead-cpp framework. In an fview (ffead-view) an event and the back-end API logic behind those events are very closely knit together. When you write a C++ class for your Fview all your your C++ class methods are exposed as javascript methods in your HTML Fview file.
 
 ### Form ###
 
@@ -30,7 +30,7 @@ Form handler is responsible for mapping a POCO class or a simple C++ bean class 
 
 ### Script ###
 
-Provides a CGI styled handler to execute scripts for any interpreted PL (programming language) like Ruby, Luo, Python, PHP, nodejs etc.
+Provides a CGI styled handler to execute scripts for any interpreted PL (programming language) like Ruby, Lua, Python, PHP, nodejs etc.
 
 
 ### Configuration ###
