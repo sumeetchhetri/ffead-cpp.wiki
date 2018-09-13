@@ -12,7 +12,7 @@ Steps
 4. Then it asks for any external library names that your new application needs for compilation, our new Hello World program does not depend on any external libraries for now, so just **press Enter**
 5. Then it will ask the type of configuration mechanism you prefer xml or marker based, if you prefer xml type xml or just **type marker** and **press Enter**
 6. Next it will ask you which artifact type you need to create, you can create Controllers, Filters and RestController at this prompt, we just need a simple controller for our simple program, so just **type c** and **press Enter**
-7. Noe you can type the name of your first ffead-cpp controller that will render Hello Worl HTML page for you, So you can just **type HelloWorldController** and **press Enter**
+7. Noe you can type the name of your first ffead-cpp controller that will render Hello World HTML page for you, So you can just **type HelloWorldController** and **press Enter**
 8. We don't want to create any more artifacts so just **type e** and **press Enter**
 9. **Type y** and **press Enter** to move ahead with the creation of the application skeleton for our new Hello World application
 10. `./autogen.sh`
