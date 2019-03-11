@@ -7,54 +7,120 @@ following software packages,
 - autotools
 - ssl libraries
 - zlib
+- cmake
+- libcurl
+- zlib devel
 
 To use the ORM feature provided by the sdorm module, you would also need a couple of additional libraries,
 
-- odbc (for **SQL** databases)
+- unixodbc (for **SQL** databases)
 - mongoc/bson (for **mongodb**)
-- uuid
+- libuuid
 
 To use the caching feature provided by the cache module, you need,
 
 - libmemcached, libmemcachedutil and libmemcachedprotocol (for **memcached**)
 - libhiredis (for **redis**)
 
+Install libcuckoo header files
+
+    cd /tmp
+    wget https://github.com/efficient/libcuckoo/archive/master.zip
+    unzip master.zip
+    rm -f master.zip
+    cd /tmp/libcuckoo-master
+    cmake -DCMAKE_INSTALL_PREFIX=/usr/local/ .
+    make install
+    cd /tmp
+    rm -rf /tmp/libcuckoo-master
 
 **Dependency intsallation for Operating Systems**
 
 **MAC OS X**
 
-*Make sure Xcode is installed or at-least the Command line tools are present*
-
+	#Make sure Xcode is installed or at-least the Command line tools are present
+	xcode-select --install
+	open /Library/Developer/CommandLineTools/Packages/macOS_SDK_headers_for_macOS_10.14.pkg (for Mojave)
 	#Install homebrew first using,
-	ruby -e "$(curl -fsSL https://raw.github.com/mxcl/homebrew/go/install)"
-
-	#Install openssl,
-	brew install openssl
-
+		ruby -e "$(curl -fsSL https://raw.github.com/mxcl/homebrew/go/install)"
+	#Install autoconf libtool automake
+		brew install autoconf libtool automake
+	#Install cmake
+		brew install cmake
+	#Install openssl
+		brew install openssl
 	#Install unixodbc
-	brew install unixodbc
-
-**SOLARIS** 
-
-	pkgutil -y -i autoconf automake libtool unixodbc unixodbc_dev libssl1_0_0 libssl_dev
+		brew install unixodbc
+	#Install other libraries
+	    brew install libmongoc
+	    brew install hiredis
+	    brew install libmemcached
 
 **BSD**
 
-	(portsnap fetch extract/portsnap fetch update)
+	If you have not installed sources during install of freebsd then,
+	fetch -o /tmp ftp://ftp.freebsd.org/pub/`uname -s`/releases/`uname -m`/`uname -r | cut -d'-' -f1,2`/src.txz
+	tar -C / -xvf /tmp/src.txz
+	portsnap fetch extract
+	cd /usr/ports/devel/cmake && make install
 	cd /usr/ports/security/openssl && make install
 	cd /usr/ports/databases/unixODBC && make install
-	cd /usr/ports/devel/autoconf && make install
-	cd /usr/ports/devel/automake && make install
-	cd /usr/ports/devel/libtool && make install
+	cd /usr/ports/databases/hiredis && make install
+	cd /usr/ports/databases/libmemcached && make install
+	cd /usr/ports/ftp/wget && make install
+	cd /usr/ports/misc/e2fsprogs-libuuid && make install
 
-**Unix/Linux**
+**Redhat/Centos**
 
-	#For Redhat/Centos
-	yum install gcc-c++ glibc-headers readline libyaml-devel readline-devel zlib zlib-devel openssl openssl-devel unixODBC unixODBC-devel autoconf automake libtool
+	yum install -y --nogpgcheck tar centos-release-scl centos-release-scl-rh epel-release
+	yum install -y --nogpgcheck scl-utils devtoolset-7 cmake3 libcurl libcurl-devel openssl openssl-devel libuuid-devel hiredis hiredis-devel zlib zlib-devel libmemcached libmemcached-devel unixODBC* tar gzip wget nmap-ncat
+	scl enable devtoolset-7 bash
+	mv /usr/bin/cc /usr/bin/cc_old
+	ln -s /opt/rh/devtoolset-7/root/usr/bin/gcc /usr/bin/cc
+	ln -s /opt/rh/devtoolset-7/root/usr/bin/g++ /usr/bin/c++
+	ln -s /usr/bin/cmake3 /usr/bin/cmake
 
-	#For Ubuntu/Debian
-	apt-get install bison build-essential libyaml-dev libreadline6 libreadline6-dev zlib1g zlib1g-dev libssl libssl-dev unixODBC unixODBC-devel autoconf automake libtool
+	#Download and install mongo c driver
+	    cd /tmp
+	    wget -q https://github.com/mongodb/mongo-c-driver/releases/download/1.4.0/mongo-c-driver-1.4.0.tar.gz
+	    tar xf mongo-c-driver-1.4.0.tar.gz
+	    cd mongo-c-driver-1.4.0/ && \
+	    ./configure --prefix=/usr/local --libdir=/usr/local --disable-automatic-init-and-cleanup && \
+	    make && make install
+
+**Ubuntu/Debian**
+
+	apt update -yqq && apt install -yqq gcc g++ cmake unzip libssl-dev uuid-dev odbc-postgresql unixodbc unixodbc-dev libcurl4-openssl-dev libmemcached-dev libmongoc-dev libhiredis-dev wget netcat
+
+**Arch Linux**
+
+    pacman -Sy --noconfirm make clang unixodbc curl hiredis libmemcached mongo-c-driver cmake openssh libutil-linux wget gnu-netcat tar gzip zlib unzip gawk procps-ng
+
+
+**Gentoo**
+
+    emerge-webrsync
+    emerge dev-db/unixODBC curl dev-libs/hiredis libmemcached cmake wget netcat tar gzip zlib
+    #Download and install mongo c driver
+        cd /tmp
+        wget -q https://github.com/mongodb/mongo-c-driver/releases/download/1.4.0/mongo-c-driver-1.4.0.tar.gz
+        tar xf mongo-c-driver-1.4.0.tar.gz
+        cd mongo-c-driver-1.4.0/ && \
+        ./configure --prefix=/usr/local --libdir=/usr/local --disable-automatic-init-and-cleanup && \
+        make && make install
+
+**OpenSuse**
+
+    zypper in -y gcc gcc-c++ make cmake libcurl-devel hiredis-devel openssl openssl-devel libmemcached-devel zlib-devel libuuid-devel unixODBC unixODBC-devel unzip wget netcat-openbsd tar gzip
+    #Download and install mongo c driver
+        cd /tmp
+        wget -q https://github.com/mongodb/mongo-c-driver/releases/download/1.4.0/mongo-c-driver-1.4.0.tar.gz
+        tar xf mongo-c-driver-1.4.0.tar.gz
+        cd mongo-c-driver-1.4.0/ && \
+        ./configure --prefix=/usr/local --libdir=/usr/local --disable-automatic-init-and-cleanup && \
+        make && make install
+
+
 
 **CYGWIN(x86)**
 
