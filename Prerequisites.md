@@ -21,6 +21,8 @@ To use the caching feature provided by the cache module, you need,
 
 - libmemcached, libmemcachedutil and libmemcachedprotocol (for **memcached**)
 - libhiredis (for **redis**)
+- picohttpparser (https://github.com/h2o/picohttpparser) (customized)
+- libyuarel (https://github.com/jacketizer/libyuarel) (customized)
 
 Install libcuckoo header files
 
