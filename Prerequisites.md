@@ -4,12 +4,13 @@ Before trying to compile ffead-cpp make sure you have installed the
 following software packages,
 
 - c++ compiler
-- autotools
-- ssl libraries
-- zlib
-- cmake
+- autotools/cmake
+- openssl & openssl-devel (ssl libraries)
+- zlib & zilb-devel
 - libcurl
-- zlib devel
+- concurrentqueue (https://github.com/cameron314/concurrentqueue)
+- picohttpparser (https://github.com/h2o/picohttpparser) (customized)
+- libyuarel (https://github.com/jacketizer/libyuarel) (customized)
 
 To use the ORM feature provided by the sdorm module, you would also need a couple of additional libraries,
 
@@ -21,9 +22,6 @@ To use the caching feature provided by the cache module, you need,
 
 - libmemcached, libmemcachedutil and libmemcachedprotocol (for **memcached**)
 - libhiredis (for **redis**)
-- concurrentqueue (https://github.com/cameron314/concurrentqueue)
-- picohttpparser (https://github.com/h2o/picohttpparser) (customized)
-- libyuarel (https://github.com/jacketizer/libyuarel) (customized)
 
 Install libcuckoo header files
 
